@@ -99,6 +99,26 @@ details.faq-item p { margin: 10px 0 0; color: #cbd5e1; font-size: 0.93rem; }
   .card { padding: 16px; }
   .nav-links a { padding: 5px 8px; font-size: 11.5px; }
 }
+
+    /* Business inquiry form (partners.html) */
+    .biz-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:16px; }
+    .biz-field { display:flex; flex-direction:column; gap:6px; text-align:left; }
+    .biz-field.full { grid-column:1 / -1; }
+    .biz-field label { font-size:0.82rem; font-weight:600; color:#e2e8f0; }
+    .biz-field input, .biz-field select, .biz-field textarea {
+      width:100%; background:#0f172a; color:#f1f5f9; border:1px solid #334155;
+      border-radius:10px; padding:10px 12px; font-family:inherit; font-size:0.92rem;
+    }
+    .biz-field input:focus-visible, .biz-field select:focus-visible, .biz-field textarea:focus-visible {
+      outline:2px solid #10b981; outline-offset:1px; border-color:#10b981;
+    }
+    .biz-field textarea { min-height:110px; resize:vertical; }
+    .biz-status {
+      display:none; margin-top:14px; padding:12px 14px; border-radius:10px;
+      border:1px solid #059669; background:rgba(16,185,129,0.1); color:#d1fae5;
+      font-size:0.88rem; line-height:1.5; text-align:left;
+    }
+    @media (max-width:640px) { .biz-grid { grid-template-columns:1fr; } }
 </style>
   
 
@@ -213,14 +233,66 @@ details.faq-item p { margin: 10px 0 0; color: #cbd5e1; font-size: 0.93rem; }
     </ul>
   </div>
 
-  <div class="card" style="text-align:center;">
-    <h2>Start a Partnership or Sponsorship Inquiry</h2>
-    <p class="muted" style="max-width:56ch;margin:0 auto 16px;">Use our anonymous inquiry form to describe your organisation, focus academy (BuildOps, ExecDesk, or MedDesk), and desired deliverable. Include a reply channel only if you want a direct response.</p>
-    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-      <a class="btn btn-emerald" href="contact.html">Submit Partner Inquiry &rarr;</a>
-      <a class="btn" href="faq.html">Read Platform FAQ</a>
-      <a class="btn" href="privacy.html">Privacy &amp; Cookie Notice</a>
-    </div>
+  <div class="card" id="inquiry">
+    <h2>Business &amp; Sponsorship Inquiry</h2>
+    <p class="muted" style="max-width:66ch;margin-top:0;">For organisations exploring team training pilots, custom SOP packs, track sponsorships, or skills challenges. Typical response: within 1 business day (EAT / GMT / EST overlap). For learner feedback or broken links, use the <a href="contact.html">Contact &amp; Feedback</a> page instead.</p>
+    <!-- Endpoint configuration: connect your official domain email handler (e.g., Formspree / Google Apps Script) when live -->
+    <form id="bizInquiryForm" data-endpoint="" novalidate>
+      <div class="biz-grid">
+        <div class="biz-field">
+          <label for="bizName">Full Name *</label>
+          <input id="bizName" name="name" type="text" required autocomplete="name" placeholder="Alex Rivera" />
+        </div>
+        <div class="biz-field">
+          <label for="bizEmail">Work Email *</label>
+          <input id="bizEmail" name="email" type="email" required autocomplete="email" placeholder="alex@company.com" />
+        </div>
+        <div class="biz-field">
+          <label for="bizCompany">Organisation / Company *</label>
+          <input id="bizCompany" name="company" type="text" required autocomplete="organization" placeholder="Northbridge Commercial Interiors" />
+        </div>
+        <div class="biz-field">
+          <label for="bizRegion">Country / Timezone</label>
+          <input id="bizRegion" name="region" type="text" placeholder="e.g., United Kingdom (GMT) / US (EST)" />
+        </div>
+        <div class="biz-field">
+          <label for="bizType">Engagement Type *</label>
+          <select id="bizType" name="type" required>
+            <option value="">Select an option…</option>
+            <option>2-Week Remote Team Pilot</option>
+            <option>Custom SOP &amp; Workflow Pack</option>
+            <option>Non-Editorial Academy Sponsorship</option>
+            <option>Employer-Sponsored Skills Challenge</option>
+            <option>Institutional / Workforce Partnership</option>
+            <option>Grants &amp; CSR Learning Programme</option>
+          </select>
+        </div>
+        <div class="biz-field">
+          <label for="bizTrack">Focus Academy</label>
+          <select id="bizTrack" name="track">
+            <option>BuildOps (Construction &amp; Property Admin)</option>
+            <option>ExecDesk (Executive Assistance)</option>
+            <option>MedDesk (Healthcare Admin — Non-Clinical)</option>
+            <option>Multiple Tracks / Undecided</option>
+          </select>
+        </div>
+        <div class="biz-field full">
+          <label for="bizTimeline">Team Size / Target Timeline</label>
+          <input id="bizTimeline" name="timeline" type="text" placeholder="e.g., 6 remote staff · Q1 2027" />
+        </div>
+        <div class="biz-field full">
+          <label for="bizBrief">Project Scope or Question *</label>
+          <textarea id="bizBrief" name="brief" required placeholder="Briefly share the workflow, onboarding goal, or sponsorship objective you would like to discuss. Please avoid pasting confidential client, legal, or patient records."></textarea>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center;">
+        <button class="btn btn-emerald" type="submit">Prepare Inquiry &rarr;</button>
+        <button class="btn" type="button" id="copyBizBriefBtn">Copy Inquiry Summary</button>
+        <a class="btn" href="faq.html">Read Platform FAQ</a>
+        <a class="btn" href="privacy.html">Privacy Notice</a>
+      </div>
+      <div id="bizInquiryStatus" class="biz-status" role="status" aria-live="polite"></div>
+    </form>
   </div>
 </main>
 <footer class="site-footer">
@@ -287,5 +359,52 @@ details.faq-item p { margin: 10px 0 0; color: #cbd5e1; font-size: 0.93rem; }
 })();
 </script>
 
+<script>
+(function(){
+  var form = document.getElementById('bizInquiryForm');
+  var status = document.getElementById('bizInquiryStatus');
+  var copyBtn = document.getElementById('copyBizBriefBtn');
+  if (!form || !status) return;
+  function buildSummary() {
+    var val = function(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    return [
+      'VA Academies Hub — Business Inquiry',
+      'Name: ' + val('bizName'),
+      'Work Email: ' + val('bizEmail'),
+      'Organisation: ' + val('bizCompany'),
+      'Region/Timezone: ' + (val('bizRegion') || '—'),
+      'Engagement: ' + val('bizType'),
+      'Focus Academy: ' + val('bizTrack'),
+      'Team / Timeline: ' + (val('bizTimeline') || '—'),
+      '',
+      'Brief:',
+      val('bizBrief')
+    ].join('\n');
+  }
+  function showStatus(msg) {
+    status.textContent = msg;
+    status.style.display = 'block';
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    showStatus('Inquiry ready — automated sending will be enabled once the official business email endpoint is connected. Click "Copy Inquiry Summary" to keep your brief ready to send.');
+  });
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function(){
+      var txt = buildSummary();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function(){
+          showStatus('Inquiry summary copied to your clipboard.');
+        }).catch(function(){
+          showStatus('Could not access clipboard automatically. Please select and copy your brief from the form.');
+        });
+      } else {
+        showStatus('Clipboard access is unavailable in this browser. Please copy your brief directly.');
+      }
+    });
+  }
+})();
+</script>
 </body>
 </html>
