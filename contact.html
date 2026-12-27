@@ -5,12 +5,12 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact & Feedback — VA Academies Hub</title>
-  <meta name="description" content="Send an anonymous question, report a broken link, or suggest curriculum updates without sharing personal details." />
+  <meta name="description" content="Send a question, report a broken link, or suggest curriculum updates — no account required." />
   <link rel="canonical" href="https://vaacademieshub.github.io/va-academies-hub/contact.html" />
   <link rel="icon" type="image/jpeg" href="favicon.jpg" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Contact & Feedback — VA Academies Hub" />
-  <meta property="og:description" content="Send an anonymous question, report a broken link, or suggest curriculum updates without sharing personal details." />
+  <meta property="og:description" content="Send a question, report a broken link, or suggest curriculum updates — no account required." />
   <meta property="og:url" content="https://vaacademieshub.github.io/va-academies-hub/contact.html" />
   <meta property="og:image" content="https://vaacademieshub.github.io/va-academies-hub/og-cover.jpg" />
   <style>
@@ -126,9 +126,9 @@ details.faq-item p { margin: 10px 0 0; color: #cbd5e1; font-size: 0.93rem; }
 
   <main class="wrap">
     
-<span class="eyebrow">Anonymous Contact &amp; Feedback</span>
+<span class="eyebrow">Contact &amp; Feedback</span>
 <h1>Send an Inquiry or Report an Issue</h1>
-<p class="lead">Reach the VA Academies Hub maintainer anonymously without exposing your email address or creating an account. Avoid pasting passwords, government IDs, client files, or private personal data. Representing an organisation or sponsor? Use our dedicated <a href="partners.html#inquiry">Business &amp; Sponsorship Inquiry form</a> instead.</p>
+<p class="lead">Reach VA Academies Hub without creating an account. Sharing a reply email is optional. Avoid pasting passwords, government IDs, client files, or private personal data. Representing an organisation or sponsor? Use our dedicated <a href="partners.html#inquiry">Business &amp; Sponsorship Inquiry form</a> instead.</p>
 
 <div class="grid-2">
   <div class="card">
@@ -150,7 +150,7 @@ details.faq-item p { margin: 10px 0 0; color: #cbd5e1; font-size: 0.93rem; }
       <textarea id="cMsg" name="message" rows="5" maxlength="2000" required placeholder="Describe your question, feedback, or the exact issue you saw..."></textarea>
 
       <label for="cReply">Optional Reply Channel (Only if you want a follow-up)</label>
-      <input id="cReply" name="reply" type="text" maxlength="140" placeholder="Leave blank to stay completely anonymous" />
+      <input id="cReply" name="reply" type="text" maxlength="140" placeholder="Leave blank if no reply is needed" />
 
       <!-- Honeypot spam trap -->
       <div style="position:absolute;left:-9999px;" aria-hidden="true">
@@ -158,7 +158,7 @@ details.faq-item p { margin: 10px 0 0; color: #cbd5e1; font-size: 0.93rem; }
       </div>
 
       <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-        <button id="cSubmit" type="submit" class="btn btn-primary">Send Anonymous Message</button>
+        <button id="cSubmit" type="submit" class="btn btn-primary">Send Message</button>
         <span id="cStatus" class="muted" style="font-size:12.5px;"></span>
       </div>
     </form>
@@ -233,7 +233,7 @@ details.faq-item p { margin: 10px 0 0; color: #cbd5e1; font-size: 0.93rem; }
         topic: topic,
         page: page || 'General',
         message: msg,
-        replyChannel: reply || 'Anonymous (no reply requested)',
+        replyChannel: reply || 'No reply requested',
         submittedAt: new Date().toISOString()
       })
     }).then(function(){
