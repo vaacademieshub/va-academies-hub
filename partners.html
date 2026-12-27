@@ -157,8 +157,7 @@ details.faq-item p { margin: 10px 0 0; color: #cbd5e1; font-size: 0.93rem; }
       <li>Completion certificates, QR verification, or portfolio creation</li>
       <li>Sample CSV starter packs, templates, or essential learning resources</li>
     </ul>
-    <p class="muted" style="margin-top:10px;">Optional tips via <a href="https://buymesoda.com/dbixi4213FPxH8IOpU6Hi2CtjJE2" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">BuyMeSoda</a> are purely voluntary and never unlock features.</p>
-  </div>
+</div>
 
   <div class="card">
     <h2>Priority Focus Tracks (Initial 3 Academies)</h2>
@@ -236,8 +235,9 @@ details.faq-item p { margin: 10px 0 0; color: #cbd5e1; font-size: 0.93rem; }
   <div class="card" id="inquiry">
     <h2>Business &amp; Sponsorship Inquiry</h2>
     <p class="muted" style="max-width:66ch;margin-top:0;">For organisations exploring team training pilots, custom SOP packs, track sponsorships, or skills challenges. Typical response: within 1 business day (EAT / GMT / EST overlap). For learner feedback or broken links, use the <a href="contact.html">Contact &amp; Feedback</a> page instead.</p>
-    <!-- Endpoint configuration: connect your official domain email handler (e.g., Formspree / Google Apps Script) when live -->
-    <form id="bizInquiryForm" data-endpoint="" novalidate>
+    <!-- Connected to Google Apps Script BusinessInquiries sheet tab -->
+    <form id="bizInquiryForm" data-endpoint="https://script.google.com/macros/s/AKfycbylbD5kcuryy0TiNESrTsMm-NR1Za3HxqFGIlEyOKRNSoPxMU1z54_m1dSM3Fst4WkFdQ/exec" novalidate>
+      <input type="text" name="website" id="bizWebsite" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
       <div class="biz-grid">
         <div class="biz-field">
           <label for="bizName">Full Name *</label>
@@ -286,9 +286,8 @@ details.faq-item p { margin: 10px 0 0; color: #cbd5e1; font-size: 0.93rem; }
         </div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center;">
-        <button class="btn btn-emerald" type="submit">Prepare Inquiry &rarr;</button>
-        <button class="btn" type="button" id="copyBizBriefBtn">Copy Inquiry Summary</button>
-        <a class="btn" href="faq.html">Read Platform FAQ</a>
+        <button class="btn btn-emerald" type="submit" id="bizSubmitBtn">Submit Business Inquiry &rarr;</button>
+        <a class="btn" href="https://calendly.com/john_va" target="_blank" rel="noopener noreferrer">Book a 15-Min Intro Call &rarr;</a>
         <a class="btn" href="privacy.html">Privacy Notice</a>
       </div>
       <div id="bizInquiryStatus" class="biz-status" role="status" aria-live="polite"></div>
@@ -363,47 +362,83 @@ details.faq-item p { margin: 10px 0 0; color: #cbd5e1; font-size: 0.93rem; }
 (function(){
   var form = document.getElementById('bizInquiryForm');
   var status = document.getElementById('bizInquiryStatus');
-  var copyBtn = document.getElementById('copyBizBriefBtn');
+  var submitBtn = document.getElementById('bizSubmitBtn');
   if (!form || !status) return;
-  function buildSummary() {
-    var val = function(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; };
-    return [
-      'VA Academies Hub — Business Inquiry',
-      'Name: ' + val('bizName'),
-      'Work Email: ' + val('bizEmail'),
-      'Organisation: ' + val('bizCompany'),
-      'Region/Timezone: ' + (val('bizRegion') || '—'),
-      'Engagement: ' + val('bizType'),
-      'Focus Academy: ' + val('bizTrack'),
-      'Team / Timeline: ' + (val('bizTimeline') || '—'),
-      '',
-      'Brief:',
-      val('bizBrief')
-    ].join('\n');
+  var API = form.getAttribute('data-endpoint') || '';
+
+  function val(id){
+    var el = document.getElementById(id);
+    return el ? el.value.trim() : '';
   }
-  function showStatus(msg) {
-    status.textContent = msg;
+
+  function makeTicket(){
+    var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    var out = 'BIZ-';
+    for (var i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
+    return out;
+  }
+
+  function showStatus(html, isError){
+    status.innerHTML = html;
     status.style.display = 'block';
+    if (isError) {
+      status.style.borderColor = '#e11d48';
+      status.style.background = 'rgba(225,29,72,0.12)';
+      status.style.color = '#fecdd3';
+    } else {
+      status.style.borderColor = '#059669';
+      status.style.background = 'rgba(16,185,129,0.1)';
+      status.style.color = '#d1fae5';
+    }
   }
+
   form.addEventListener('submit', function(e){
     e.preventDefault();
     if (!form.reportValidity()) return;
-    showStatus('Inquiry ready — automated sending will be enabled once the official business email endpoint is connected. Click "Copy Inquiry Summary" to keep your brief ready to send.');
-  });
-  if (copyBtn) {
-    copyBtn.addEventListener('click', function(){
-      var txt = buildSummary();
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function(){
-          showStatus('Inquiry summary copied to your clipboard.');
-        }).catch(function(){
-          showStatus('Could not access clipboard automatically. Please select and copy your brief from the form.');
-        });
-      } else {
-        showStatus('Clipboard access is unavailable in this browser. Please copy your brief directly.');
+    var ticket = makeTicket();
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+    }
+    var payload = {
+      action: 'business_inquiry',
+      website: val('bizWebsite'),
+      ticket: ticket,
+      name: val('bizName'),
+      email: val('bizEmail'),
+      company: val('bizCompany'),
+      region: val('bizRegion'),
+      type: val('bizType'),
+      track: val('bizTrack'),
+      timeline: val('bizTimeline'),
+      brief: val('bizBrief'),
+      submittedAt: new Date().toISOString()
+    };
+
+    fetch(API, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    }).then(function(){
+      showStatus(
+        '<strong>Inquiry received — reference ' + ticket + '.</strong> Thank you for reaching out. ' +
+        'Want to lock a time right away? <a href="https://calendly.com/john_va" target="_blank" rel="noopener noreferrer" style="color:#6ee7b7;text-decoration:underline;">Book a 15-min intro call on Calendly &rarr;</a>',
+        false
+      );
+      form.reset();
+    }).catch(function(){
+      showStatus(
+        'Could not submit right now. Please try again in a moment, or <a href="https://calendly.com/john_va" target="_blank" rel="noopener noreferrer" style="color:#fecdd3;text-decoration:underline;">book a 15-min intro call directly on Calendly &rarr;</a>',
+        true
+      );
+    }).finally(function(){
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Business Inquiry →';
       }
     });
-  }
+  });
 })();
 </script>
 </body>
