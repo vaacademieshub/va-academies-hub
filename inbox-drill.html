@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>5-Minute Timed Practice Drills (All 12 Paths) — VA Academies Hub</title>
   <meta name="description" content="Sharpen day-to-day VA judgment with 5-minute timed scenario drills tailored to all 12 Virtual Assistant career paths. Instant feedback and LinkedIn-ready scores." />
@@ -52,6 +53,10 @@
       .nav a { padding:5px 8px; font-size:11.5px; }
     }
   </style>
+
+  <meta property="og:title" content="12 Timed VA Practice Drills — VA Academies Hub" />
+
+  <style data-stage7-a11y="1">a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #10b981;outline-offset:2px;border-radius:4px;}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}</style>
 </head>
 <body>
   <header class="topbar">
@@ -210,7 +215,10 @@
       var pct = Math.round((score / order.length) * 100);
       var used = 300 - secs;
       document.getElementById('dSummaryTitle').textContent = score + ' / ' + order.length + ' (' + pct + '%)';
-      document.getElementById('dSummaryText').textContent = (timeout ? 'Time is up! ' : 'Completed in ' + fmt(used) + '. ') + 'Try another career path drill above or review the full ' + cur.full + ' SOPs.';
+      var avgSec = order.length ? Math.round(used / order.length) : 0;
+      var missed = order.length - score;
+      var tier = pct >= 80 ? 'Ready to apply (meets 80% accuracy benchmark).' : (pct >= 60 ? 'Solid progress — review the ' + missed + ' missed scenario' + (missed === 1 ? '' : 's') + ' below.' : 'Needs practice — review the ' + cur.full + ' SOPs before retrying.');
+      document.getElementById('dSummaryText').textContent = (timeout ? 'Time is up! ' : 'Completed in ' + fmt(used) + ' (~' + avgSec + 's/decision). ') + tier + ' Try another career path drill above or inspect the track SOPs.';
       shareText = 'Scored ' + score + '/' + order.length + ' (' + pct + '%) in ' + fmt(used) + ' on the free ' + cur.name + ' 5-Minute Drill at VA Academies Hub: ' + BASE_URL + 'inbox-drill.html?track=' + cur.slug;
       updateHud();
     }
