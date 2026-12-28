@@ -1024,47 +1024,87 @@
       </section>
 
       <!-- Privacy & Verification Footer -->
-      <footer class="mt-14 pt-6 border-t border-slate-800/90 text-center text-xs text-slate-400 space-y-2">
-        <div class="flex flex-wrap items-center justify-center gap-4 font-semibold">
-          <button type="button" onclick="openSidebar()" class="hover:text-white cursor-pointer">Browse All 12 Tracks</button>
-          <button type="button" onclick="openPortfolioBuilder()" class="hover:text-indigo-300 cursor-pointer">Portfolio Builder</button>
-          <button type="button" onclick="openMyCerts()" class="hover:text-emerald-300 cursor-pointer">My Certificates &amp; Retrieval</button>
-          <a href="wrapped.html" class="hover:text-indigo-300">My Wrapped &amp; Share</a>
-          <a href="verify.html" class="hover:text-emerald-300">Public Certificate Verification</a>
-          <button type="button" onclick="openMyCerts()" class="hover:text-amber-300 cursor-pointer">Backup / Restore Progress</button>
-          <button type="button" onclick="openFeedbackModal()" class="hover:text-rose-300 cursor-pointer">Report Broken Link / Feedback</button>
-          <a href="https://buymesoda.com/dbixi4213FPxH8IOpU6Hi2CtjJE2" target="_blank" rel="noopener noreferrer" class="hover:text-amber-300">Support on BuyMeSoda</a>
+      <footer class="mt-16 pt-8 pb-4 border-t border-slate-800/90 text-center text-xs text-slate-400 space-y-5">
+        <!-- Row 1: Primary Learner Tools (eye-catching icon pills) -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5">
+          <button type="button" onclick="openSidebar()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-sky-400/60 hover:text-white text-slate-200 font-semibold transition cursor-pointer">
+            <svg class="w-4 h-4 text-sky-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>All 12 Tracks</span>
+          </button>
+          <button type="button" onclick="openPortfolioBuilder()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-indigo-400/60 hover:text-indigo-200 text-slate-200 font-semibold transition cursor-pointer">
+            <svg class="w-4 h-4 text-indigo-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+            <span>Portfolio Builder</span>
+          </button>
+          <button type="button" onclick="openMyCerts()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-emerald-400/60 hover:text-emerald-200 text-slate-200 font-semibold transition cursor-pointer">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M8.5 13 7 21l5-2.5L17 21l-1.5-8"/></svg>
+            <span>My Certificates</span>
+          </button>
+          <a href="wrapped.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-500/15 to-indigo-500/15 border border-emerald-400/40 hover:border-emerald-300 text-emerald-200 hover:text-white font-bold transition">
+            <svg class="w-4 h-4 text-emerald-300 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 10.7l-5.8 1.9L12 18.5l-1.9-5.9L4.3 10.7l5.8-1.9L12 3z"/></svg>
+            <span>My Wrapped &amp; Share</span>
+          </a>
+          <a href="verify.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-emerald-400/60 hover:text-emerald-200 text-slate-200 font-semibold transition">
+            <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <span>Verify Certificate</span>
+          </a>
+          <a href="inbox-drill.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-amber-400/60 hover:text-amber-200 text-slate-200 font-semibold transition">
+            <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <span>12 Timed Drills</span>
+          </a>
+          <a href="samples.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-teal-400/60 hover:text-teal-200 text-slate-200 font-semibold transition">
+            <svg class="w-4 h-4 text-teal-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span>Sample Packs (12)</span>
+          </a>
+          <button type="button" onclick="openMyCerts()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 hover:border-amber-400/60 hover:text-amber-200 text-slate-200 font-semibold transition cursor-pointer">
+            <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+            <span>Backup / Restore</span>
+          </button>
         </div>
+
+        <!-- Privacy note -->
         <p class="max-w-2xl mx-auto text-[11px] text-slate-500">
           All course progress is stored locally in your browser—no account or login required. Certificates are self-paced completion credentials verified via live registry ID or QR code.
         </p>
-      
-      <nav aria-label="Direct Course Pages" style="max-width:1180px;margin:18px auto 0;padding:12px 18px;opacity:0.9;text-align:center;"><div style="font-size:11px;letter-spacing:0.06em;text-transform:uppercase;opacity:0.7;margin-bottom:6px;">Direct Academy Pages</div>
-          <a href="buildops.html" onclick="event.preventDefault(); openTrack('construction');" style="display:inline-block;margin:4px 6px 4px 0;padding:5px 10px;border-radius:999px;border:1px solid rgba(148,163,184,0.35);font-size:12px;text-decoration:none;color:inherit;">🏗️ BuildOps Academy</a>
-          <a href="execdesk.html" onclick="event.preventDefault(); openTrack('executive');" style="display:inline-block;margin:4px 6px 4px 0;padding:5px 10px;border-radius:999px;border:1px solid rgba(148,163,184,0.35);font-size:12px;text-decoration:none;color:inherit;">💼 ExecDesk Academy</a>
-          <a href="realtyops.html" onclick="event.preventDefault(); openTrack('realestate');" style="display:inline-block;margin:4px 6px 4px 0;padding:5px 10px;border-radius:999px;border:1px solid rgba(148,163,184,0.35);font-size:12px;text-decoration:none;color:inherit;">🏡 RealtyOps Academy</a>
-          <a href="meddesk.html" onclick="event.preventDefault(); openTrack('medical');" style="display:inline-block;margin:4px 6px 4px 0;padding:5px 10px;border-radius:999px;border:1px solid rgba(148,163,184,0.35);font-size:12px;text-decoration:none;color:inherit;">🩺 MedDesk Academy</a>
-          <a href="shopops.html" onclick="event.preventDefault(); openTrack('ecommerce');" style="display:inline-block;margin:4px 6px 4px 0;padding:5px 10px;border-radius:999px;border:1px solid rgba(148,163,184,0.35);font-size:12px;text-decoration:none;color:inherit;">🛍️ ShopOps Academy</a>
-          <a href="ledgerops.html" onclick="event.preventDefault(); openTrack('bookkeeping');" style="display:inline-block;margin:4px 6px 4px 0;padding:5px 10px;border-radius:999px;border:1px solid rgba(148,163,184,0.35);font-size:12px;text-decoration:none;color:inherit;">📊 LedgerOps Academy</a>
-          <a href="contentops.html" onclick="event.preventDefault(); openTrack('socialmedia');" style="display:inline-block;margin:4px 6px 4px 0;padding:5px 10px;border-radius:999px;border:1px solid rgba(148,163,184,0.35);font-size:12px;text-decoration:none;color:inherit;">🎨 ContentOps Academy</a>
-          <a href="lexdesk.html" onclick="event.preventDefault(); openTrack('legal');" style="display:inline-block;margin:4px 6px 4px 0;padding:5px 10px;border-radius:999px;border:1px solid rgba(148,163,184,0.35);font-size:12px;text-decoration:none;color:inherit;">⚖️ LexDesk Academy</a>
-          <a href="talentops.html" onclick="event.preventDefault(); openTrack('hr');" style="display:inline-block;margin:4px 6px 4px 0;padding:5px 10px;border-radius:999px;border:1px solid rgba(148,163,184,0.35);font-size:12px;text-decoration:none;color:inherit;">🤝 TalentOps Academy</a>
-          <a href="growthops.html" onclick="event.preventDefault(); openTrack('marketing');" style="display:inline-block;margin:4px 6px 4px 0;padding:5px 10px;border-radius:999px;border:1px solid rgba(148,163,184,0.35);font-size:12px;text-decoration:none;color:inherit;">🚀 GrowthOps Academy</a>
-          <a href="autoai.html" onclick="event.preventDefault(); openTrack('ai_automation');" style="display:inline-block;margin:4px 6px 4px 0;padding:5px 10px;border-radius:999px;border:1px solid rgba(148,163,184,0.35);font-size:12px;text-decoration:none;color:inherit;">🤖 AutoAI Academy</a>
-          <a href="leadops.html" onclick="event.preventDefault(); openTrack('lead_gen');" style="display:inline-block;margin:4px 6px 4px 0;padding:5px 10px;border-radius:999px;border:1px solid rgba(148,163,184,0.35);font-size:12px;text-decoration:none;color:inherit;">🎯 LeadOps Academy</a>
-      </nav>
 
-      <div class="flex flex-wrap items-center justify-center gap-4 font-semibold pt-2" style="border-top:1px solid rgba(148,163,184,0.16);margin-top:10px;padding-top:12px;">
-        <a href="inbox-drill.html" class="hover:text-amber-300">⚡ 12 Timed Drills</a>
-        <a href="samples.html" class="hover:text-emerald-300">📁 Sample Packs (12)</a>
-        <a href="about.html" class="hover:text-white">About</a>
-        <a href="faq.html" class="hover:text-white">FAQ</a>
-        <a href="privacy.html" class="hover:text-white">Privacy &amp; Cookies</a>
-        <a href="partners.html" class="hover:text-emerald-300 transition">Partners</a>
-          <a href="contact.html" class="hover:text-sky-300">Contact &amp; Feedback</a>
-        <a href="https://www.linkedin.com/company/va-academies-hub/" target="_blank" rel="noopener noreferrer" class="hover:text-sky-300">LinkedIn</a>
-        <button type="button" onclick="window.__vaOpenCookieBanner && window.__vaOpenCookieBanner()" class="hover:text-amber-300 cursor-pointer">Cookie Settings</button>
-      </div>
+        <!-- Row 2: Hub, Community & Trust Links (crisp mini icons) -->
+        <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2.5 pt-4 border-t border-slate-800/80 font-semibold text-slate-300">
+          <a href="about.html" class="inline-flex items-center gap-1.5 hover:text-white transition">
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <span>About</span>
+          </a>
+          <a href="faq.html" class="inline-flex items-center gap-1.5 hover:text-white transition">
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4M12 17h.01"/></svg>
+            <span>FAQ</span>
+          </a>
+          <a href="partners.html" class="inline-flex items-center gap-1.5 hover:text-emerald-300 transition">
+            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Partners</span>
+          </a>
+          <a href="contact.html" class="inline-flex items-center gap-1.5 hover:text-sky-300 transition">
+            <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Contact &amp; Feedback</span>
+          </a>
+          <button type="button" onclick="openFeedbackModal()" class="inline-flex items-center gap-1.5 hover:text-rose-300 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>
+            <span>Report Broken Link</span>
+          </button>
+          <a href="https://buymesoda.com/dbixi4213FPxH8IOpU6Hi2CtjJE2" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-amber-300 transition">
+            <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span>Support on BuyMeSoda</span>
+          </a>
+          <a href="https://www.linkedin.com/company/va-academies-hub/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-sky-300 transition">
+            <svg class="w-3.5 h-3.5 text-sky-400" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a href="privacy.html" class="inline-flex items-center gap-1.5 hover:text-white transition">
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Privacy &amp; Cookies</span>
+          </a>
+          <button type="button" onclick="window.__vaOpenCookieBanner && window.__vaOpenCookieBanner()" class="inline-flex items-center gap-1.5 hover:text-amber-300 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.69.29 1.15.96 1.15 1.71 0 .06 0 .12-.01.18H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Cookie Settings</span>
+          </button>
+        </div>
 </footer>
     </div>
   </main>
