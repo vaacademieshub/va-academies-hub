@@ -124,4 +124,10 @@
     <loc>https://vaacademieshub.github.io/va-academies-hub/partners.html</loc>
     <lastmod>2026-12-27</lastmod>
   </url>
+  <url>
+    <loc>https://vaacademieshub.github.io/va-academies-hub/wrapped.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>
