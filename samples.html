@@ -373,5 +373,39 @@ details.faq-item p { margin: 10px 0 0; color: #cbd5e1; font-size: 0.93rem; }
 })();
 </script>
 
+
+<div style="max-width:1100px;margin:1rem auto 2rem;padding:0 1rem;">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:14px;border:1px solid rgba(45,212,191,0.35);background:rgba(15,118,110,0.14);color:#f1f5f9;">
+    <div>
+      <div style="font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#2dd4bf;">NEW · SecureOps Starter Pack</div>
+      <div style="font-size:14px;font-weight:700;margin-top:2px;">Remote Assistant Security Onboarding Checklist (.md)</div>
+      <div style="font-size:12px;color:#cbd5e1;">MFA, password manager, browser profile isolation, least-privilege access, phishing triage &amp; incident escalation.</div>
+    </div>
+    <button type="button" onclick="(function(){var b=new Blob(['# Remote Assistant Security Onboarding Checklist\n\n- [ ] Dedicated browser profile created per client\n- [ ] Password manager connected (no plaintext logins via email/WhatsApp)\n- [ ] MFA / passkeys enabled on email, Drive, PM & finance tools\n- [ ] Least-privilege Drive/CRM roles verified\n- [ ] Applicable privacy framework confirmed (US HIPAA vs. EU GDPR / Kenya DPA / PIPEDA)\n- [ ] Out-of-band verification process agreed for bank/wire changes\n- [ ] Emergency IT / incident contact saved\n'],{type:'text/markdown;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download='secureops_checklist.md';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},250);})()" style="padding:9px 16px;border-radius:10px;border:0;background:#0f766e;color:#fff;font-weight:700;font-size:12px;cursor:pointer;white-space:nowrap;">Download Checklist ↓</button>
+  </div>
+</div>
+
+
+<div style="max-width:1100px;margin:0 auto 2rem;padding:0 1rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">
+  <div style="padding:14px 16px;border-radius:14px;border:1px solid rgba(56,189,248,0.35);background:rgba(3,105,161,0.14);color:#f1f5f9;">
+    <div style="font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#38bdf8;">NEW · DataOps Sample</div>
+    <div style="font-size:13px;font-weight:700;margin-top:2px;">KPI Variance Dataset (.csv)</div>
+    <div style="font-size:11px;color:#cbd5e1;margin:4px 0 10px;">Fictional monthly Actual vs. Target orders dataset for Excel, Sheets, or Power BI.</div>
+    <button type="button" onclick="(function(){var b=new Blob(['Date,Department,Actual,Target,Orders,Status\n2026-10-01,Ops,84500,100000,1240,AMBER\n2026-11-01,Ops,96200,100000,1388,GREEN\n2026-12-01,Ops,103400,100000,1475,GREEN\n'],{type:'text/csv;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download='dataops_kpi_sample.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},250);})()" style="padding:7px 12px;border-radius:8px;border:0;background:#0369a1;color:#fff;font-weight:700;font-size:11px;cursor:pointer;">Download CSV ↓</button>
+  </div>
+  <div style="padding:14px 16px;border-radius:14px;border:1px solid rgba(129,140,248,0.35);background:rgba(79,70,229,0.14);color:#f1f5f9;">
+    <div style="font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#818cf8;">NEW · ProjectOps Sample</div>
+    <div style="font-size:13px;font-weight:700;margin-top:2px;">RAID Risk Register (.csv)</div>
+    <div style="font-size:11px;color:#cbd5e1;margin:4px 0 10px;">Fictional risk &amp; issue log with Probability × Impact scoring and owners.</div>
+    <button type="button" onclick="(function(){var b=new Blob(['ID,Type,Description,Prob,Impact,Score,Owner,Status\nR-01,Risk,Vendor asset delay,3,4,12,PM Lead,Open\nI-02,Issue,API staging timeout,4,4,16,Tech Lead,In Progress\n'],{type:'text/csv;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download='projectops_raid_log.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},250);})()" style="padding:7px 12px;border-radius:8px;border:0;background:#4f46e5;color:#fff;font-weight:700;font-size:11px;cursor:pointer;">Download CSV ↓</button>
+  </div>
+  <div style="padding:14px 16px;border-radius:14px;border:1px solid rgba(52,211,153,0.35);background:rgba(5,150,105,0.14);color:#f1f5f9;">
+    <div style="font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#34d399;">NEW · ClientOps Sample</div>
+    <div style="font-size:13px;font-weight:700;margin-top:2px;">Support SLA &amp; CSAT Log (.csv)</div>
+    <div style="font-size:11px;color:#cbd5e1;margin:4px 0 10px;">Fictional ticket queue with P1–P3 priority, FRT, SLA hit, and CSAT rating.</div>
+    <button type="button" onclick="(function(){var b=new Blob(['Ticket_ID,Priority,Topic,FRT_Min,SLA_Met,CSAT\nT-401,P1,Login Outage,12,Yes,5\nT-402,P3,Invoice PDF,140,Yes,4\nT-403,P2,Webhook Retry,155,No,3\n'],{type:'text/csv;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download='clientops_sla_log.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},250);})()" style="padding:7px 12px;border-radius:8px;border:0;background:#059669;color:#fff;font-weight:700;font-size:11px;cursor:pointer;">Download CSV ↓</button>
+  </div>
+</div>
+
 </body>
 </html>
