@@ -383,7 +383,7 @@
         <span>🏠</span> Overview
       </button>
       <button data-view="course" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2.5 hover:bg-slate-800 transition">
-        <span>📚</span> Full Course (8 Modules)
+        <span>📚</span> Full Course (10 Modules)
       </button>
       <button data-view="labs" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2.5 hover:bg-slate-800 transition">
         <span>🧪</span> Interactive Practice Lab
@@ -462,7 +462,7 @@
               HR, Recruiting & People Ops VA
             </h1>
             <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-              8 modules, 32 People Ops SOP lessons, a Recruiting Funnel Conversion Lab, 80%-gated quizzes, templates, and a QR-verified Certificate of Completion.
+              10 modules, 32 People Ops SOP lessons, a Recruiting Funnel Conversion Lab, 80%-gated quizzes, templates, and a QR-verified Certificate of Completion.
             </p>
             <div class="flex flex-wrap gap-3 pt-1">
               <button id="heroStartBtn" class="px-5 py-2.5 rounded-xl text-sm font-bold text-slate-950 bg-amber-400 hover:bg-amber-300 transition shadow">
@@ -1181,7 +1181,7 @@
         renderInlineQuiz(mod, modIdx);
         const fb = document.getElementById('modQuizFeedback');
         fb.innerHTML = passed
-          ? `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold">🎉 Passed with ${score}/${total} (${pct}%)! ${modIdx < 7 ? 'Module ' + (modIdx + 2) + ' is now unlocked.' : 'All 8 modules complete! Open Exam & Cert for your Final Exam.'}</div>`
+          ? `<div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold">🎉 Passed with ${score}/${total} (${pct}%)! ${modIdx < 7 ? 'Module ' + (modIdx + 2) + ' is now unlocked.' : 'All 10 modules complete! Open Exam & Cert for your Final Exam.'}</div>`
           : `<div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 font-semibold">You scored ${score}/${total} (${pct}%). Review the lesson SOPs and score 4/5 (80%) to unlock the next module.</div>`;
         showToast(passed ? `Quiz passed! ${pct}%` : `Score: ${pct}% — try again`);
       });
@@ -1199,7 +1199,7 @@
         pill.textContent = 'Unlocked · Ready';
         pill.className = 'px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200';
       } else {
-        pill.textContent = `Locked (${countPassedQuizzes()}/8 modules)`;
+        pill.textContent = `Locked (${countPassedQuizzes()}/10 modules)`;
         pill.className = 'px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200';
       }
 
@@ -1319,7 +1319,7 @@
             <p class="text-sm text-slate-600 italic">This certifies that</p>
             <div class="text-2xl sm:text-3xl font-bold text-slate-900 border-b border-slate-300 pb-2 max-w-md mx-auto">${safeName}</div>
             <p class="text-sm text-slate-700 max-w-xl mx-auto leading-relaxed">
-              has successfully completed all 8 modules, 32 operational SOP lessons, interactive practice simulations, and the 20-question Final Exam for <strong>${PROGRAM_NAME}</strong> with a verified score of <strong>${state.finalExam.score}/${state.finalExam.total} (${pct}%)</strong>.
+              has successfully completed all 10 modules, 40 operational SOP lessons, interactive practice simulations, and the 20-question Final Exam for <strong>${PROGRAM_NAME}</strong> with a verified score of <strong>${state.finalExam.score}/${state.finalExam.total} (${pct}%)</strong>.
             </p>
             <div class="flex flex-wrap items-center justify-between gap-6 max-w-2xl mx-auto pt-4 border-t border-slate-200 font-sans text-xs text-slate-600">
               <div class="text-left space-y-1">
