@@ -13,11 +13,11 @@
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" type="image/jpeg" href="favicon.jpg" />
-  <title>My VA Learning Wrapped &amp; Share Studio — VA Academies Hub</title>
+  <title>My VA Learning Wrapped &amp; Share Studio — VA &amp; Ops Hub</title>
   <meta name="description" content="See your free Virtual Assistant learning progress as a shareable Wrapped recap card, and generate natural LinkedIn, Facebook, X, or WhatsApp posts celebrating your verified achievement." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://vaacademieshub.github.io/va-academies-hub/wrapped.html" />
-  <meta property="og:title" content="My VA Learning Wrapped — VA Academies Hub" />
+  <meta property="og:title" content="My VA Learning Wrapped — VA &amp; Ops Hub" />
   <meta property="og:description" content="Celebrate your Virtual Assistant learning milestones with a custom shareable Wrapped card and natural achievement posts." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://vaacademieshub.github.io/va-academies-hub/wrapped.html" />
@@ -63,8 +63,8 @@
   <header class="border-b border-slate-800/80 bg-slate-950/75 backdrop-blur sticky top-0 z-30">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <a href="index.html" class="flex items-center gap-2.5 text-white font-extrabold tracking-tight text-sm sm:text-base hover:opacity-90">
-        <img src="favicon.jpg" alt="VA Academies Hub" class="w-8 h-8 rounded-lg object-cover border border-emerald-500/40" />
-        <span>VA Academies Hub</span>
+        <img src="favicon.jpg" alt="VA &amp; Ops Hub" class="w-8 h-8 rounded-lg object-cover border border-emerald-500/40" />
+        <span>VA &amp; Ops Hub</span>
       </a>
       <nav class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-semibold text-slate-300">
         <a href="index.html" class="hover:text-white">All 16 Tracks</a>
@@ -219,7 +219,7 @@
             </div>
             <textarea id="postTextarea" rows="7" class="w-full p-3.5 rounded-2xl bg-slate-950/90 border border-slate-700 text-sm text-slate-100 leading-relaxed resize-y"></textarea>
             <p class="text-[11px] text-slate-400">
-              Tip for LinkedIn: after pasting, delete &amp; retype <strong class="text-emerald-300">@VA Academies Hub</strong> and pick our page from the dropdown so it turns into a clickable tag.
+              Tip for LinkedIn: after pasting, delete &amp; retype <strong class="text-emerald-300">@VA &amp; Ops Hub</strong> and pick our page from the dropdown so it turns into a clickable tag.
             </p>
           </div>
 
@@ -402,7 +402,7 @@
         if (!nameInput.value && !currentStats.isSample && currentStats.defaultName) {
           nameInput.value = currentStats.defaultName;
         }
-        const shownName = nameInput.value.trim() || (currentStats.isSample ? 'Sample Learner Preview' : 'VA Academies Hub Learner');
+        const shownName = nameInput.value.trim() || (currentStats.isSample ? 'Sample Learner Preview' : 'VA & Ops Hub Learner');
 
         document.getElementById('cardYearBadge').textContent = String(new Date().getFullYear());
         document.getElementById('cardArchetypeLabel').textContent = currentStats.archetype.label;
@@ -467,14 +467,14 @@
 
         let post = '';
         if (currentTone === 'milestone') {
-          post = `Small milestone I'm proud of: I just wrapped up the ${track.program} track at @VA Academies Hub${scoreNote}.\n\nI practiced hands-on workflows like ${track.skills}—and everything was free and self-paced, which made it easy to learn alongside my regular schedule.\n\nIf you're sharpening your virtual assistant or remote ops skills, it's a solid place to start.${verifyLine}\n\n#VirtualAssistant #RemoteWork #VAAcademiesHub`;
+          post = `Small milestone I'm proud of: I just wrapped up the ${track.program} track at @VA & Ops Hub${scoreNote}.\n\nI practiced hands-on workflows like ${track.skills}—and everything was free and self-paced, which made it easy to learn alongside my regular schedule.\n\nIf you're sharpening your virtual assistant or remote ops skills, it's a solid place to start.${verifyLine}\n\n#VirtualAssistant #RemoteWork #VAAcademiesHub`;
         } else if (currentTone === 'skills') {
           const items = track.skills.split(',').map(x => '• ' + x.trim().replace(/^and\s+/i, '')).join('\n');
-          post = `Just completed ${track.name} (${track.program})${scoreNote} via @VA Academies Hub.\n\nA few practical workflows I worked through:\n${items}\n\nSharing in case anyone else is building practical operations skills right now.${verifyLine}\n\n#ExecutiveAssistant #Operations #VAAcademiesHub`;
+          post = `Just completed ${track.name} (${track.program})${scoreNote} via @VA & Ops Hub.\n\nA few practical workflows I worked through:\n${items}\n\nSharing in case anyone else is building practical operations skills right now.${verifyLine}\n\n#ExecutiveAssistant #Operations #VAAcademiesHub`;
         } else if (currentTone === 'wrapped') {
-          post = `My ${new Date().getFullYear()} VA Learning Wrapped on @VA Academies Hub:\n• ${s.totalLessons} lessons completed across ${s.tracksStarted} track(s)\n• ${s.totalXP.toLocaleString()} XP earned\n• ${s.certsEarned}/12 verified certificate(s)\n• Learner style: ${s.archetype.title}\n\nNice way to look back at steady progress without paying for expensive courses.${verifyLine}\n\n#VAWrapped #RemoteOps #VAAcademiesHub`;
+          post = `My ${new Date().getFullYear()} VA Learning Wrapped on @VA & Ops Hub:\n• ${s.totalLessons} lessons completed across ${s.tracksStarted} track(s)\n• ${s.totalXP.toLocaleString()} XP earned\n• ${s.certsEarned}/12 verified certificate(s)\n• Learner style: ${s.archetype.title}\n\nNice way to look back at steady progress without paying for expensive courses.${verifyLine}\n\n#VAWrapped #RemoteOps #VAAcademiesHub`;
         } else {
-          post = `Wrapped up ${track.name}${scoreNote} at @VA Academies Hub — practical, free, self-paced training in ${track.skills.split(',')[0].trim()} & more.${verifyLine} #VAAcademiesHub`;
+          post = `Wrapped up ${track.name}${scoreNote} at @VA & Ops Hub — practical, free, self-paced training in ${track.skills.split(',')[0].trim()} & more.${verifyLine} #VAAcademiesHub`;
         }
 
         const ta = document.getElementById('postTextarea');
@@ -499,7 +499,7 @@
         const ctx = canvas.getContext('2d');
         const W = 1080, H = 1080;
         const s = currentStats || getRealSnapshot();
-        const displayName = document.getElementById('displayNameInput').value.trim() || (s.isSample ? 'Sample Preview' : 'VA Academies Hub Learner');
+        const displayName = document.getElementById('displayNameInput').value.trim() || (s.isSample ? 'Sample Preview' : 'VA & Ops Hub Learner');
 
         // Background gradient
         const bg = ctx.createLinearGradient(0, 0, W, H);
