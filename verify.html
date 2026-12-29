@@ -16,9 +16,12 @@
 </head>
 <body class="bg-slate-100 text-slate-900 min-h-screen flex items-center justify-center p-4 font-sans">
   <div class="max-w-lg w-full bg-white border border-slate-200 rounded-2xl shadow-lg p-7">
-    <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500 mb-1">Official Credential Registry</div>
+    <div class="flex items-center justify-between gap-2 mb-2">
+      <div class="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-500">Official Credential Registry</div>
+      <a href="index.html" class="text-xs font-bold text-slate-700 hover:text-slate-900 underline underline-offset-2">← Back to Hub</a>
+    </div>
     <h1 class="text-2xl font-extrabold text-slate-900 mb-1">Certificate Verification</h1>
-    <p class="text-sm text-slate-600 mb-5">Enter a Credential ID from any of the 12 VA Academies Hub tracks (BuildOps, ExecDesk, RealtyOps, MedDesk, ShopOps, LedgerOps, ContentOps, LexDesk, TalentOps, GrowthOps, AutoAI, or LeadOps) to confirm its status.</p>
+    <p class="text-sm text-slate-600 mb-5">Enter a Credential ID from any of the 16 VA Academies Hub tracks (BuildOps, ExecDesk, RealtyOps, MedDesk, ShopOps, LedgerOps, ContentOps, LexDesk, TalentOps, GrowthOps, AutoAI, LeadOps, SecureOps, DataOps, ProjectOps, or ClientOps) to confirm its status.</p>
 
     <form id="verify-form" class="flex flex-col sm:flex-row gap-2 mb-5">
       <input id="cert-input" type="text" placeholder="e.g., REVA-ABCD-1234-WXYZ" required

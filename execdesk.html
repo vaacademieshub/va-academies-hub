@@ -533,6 +533,20 @@
 <!-- EXECDESK_FIELD_PLAYBOOKS_STYLE_END -->
 
   <style data-stage7-a11y="1">a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid #10b981;outline-offset:2px;border-radius:4px;}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}}</style>
+<style id="execdesk-dark-contrast-fix">
+  html.dark .prose, body.dark .prose, [data-theme="dark"] .prose,
+  html.dark .prose p, body.dark .prose p, [data-theme="dark"] .prose p,
+  html.dark .prose li, body.dark .prose li, [data-theme="dark"] .prose li,
+  html.dark #view-content .text-slate-700, body.dark #view-content .text-slate-700,
+  html.dark #view-content .text-slate-600, body.dark #view-content .text-slate-600,
+  html.dark #view-content .text-slate-800, body.dark #view-content .text-slate-800 {
+    color: #e2e8f0 !important;
+  }
+  html.dark #view-content .text-slate-900, body.dark #view-content .text-slate-900,
+  html.dark #view-content h1, html.dark #view-content h2, html.dark #view-content h3 {
+    color: #f8fafc !important;
+  }
+</style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased overflow-x-hidden">
   <div id="mobile-overlay" class="fixed inset-0 bg-slate-900/60 z-40 hidden lg:hidden" onclick="toggleSidebar(false)"></div>
@@ -2521,7 +2535,7 @@ function renderDashboard() {
         </div>
         <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight mb-3">Executive Virtual Assistant</h1>
         <p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-6">
-          8 comprehensive modules, 32 actionable SOP lessons, 4 interactive labs (Inbox Triage Simulator, Multi-Time-Zone Scheduler, Travel Budget Tracker, Executive Brief &amp; Open Loops Log), quizzes, flashcards, templates, and verified free training links.
+          10 comprehensive modules, 40 actionable SOP lessons, 4 interactive labs (Inbox Triage Simulator, Multi-Time-Zone Scheduler, Travel Budget Tracker, Executive Brief &amp; Open Loops Log), quizzes, flashcards, templates, and verified free training links.
         </p>
         <div class="flex flex-wrap gap-3">
           <button onclick="setView('curriculum', { moduleId: '${nextObj.module.id}', lessonId: '${nextObj.lesson.id}' })"
@@ -2557,7 +2571,7 @@ function renderDashboard() {
     <div class="grid lg:grid-cols-3 gap-6 mb-8">
       <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
         <div class="flex justify-between items-center mb-3">
-          <div><h2 class="font-bold text-slate-900">Module Progress</h2><p class="text-xs text-slate-500">Completed lessons across all 8 EVA competency pillars</p></div>
+          <div><h2 class="font-bold text-slate-900">Module Progress</h2><p class="text-xs text-slate-500">Completed lessons across all 10 EVA competency pillars</p></div>
           <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">${computeXP()} XP</span>
         </div>
         <div class="relative h-64"><canvas id="skills-chart"></canvas></div>
