@@ -1812,10 +1812,6 @@
       marketing:     'marketing crm hubspot mailchimp klaviyo funnel landing page zapier automation seo google analytics campaign attribution',
       ai_automation: 'ai automation chatgpt claude prompt engineering zapier make n8n airtable sop workflow no-code agents',
       lead_gen:      'lead generation outbound sales prospecting apollo linkedin sales navigator cold email deliverability crm pipeline bdr sdr',
-        secureops:     (tech === 'auto' ? 2 : tech === 'systems' ? 2 : 1) + (ind === 'admin' ? 1 : 0) + 1,
-        dataops:       (tech === 'systems' ? 3 : tech === 'auto' ? 2 : 1) + (ind === 'finance' ? 2 : ind === 'admin' ? 1 : 0),
-        projectops:    (style === 'ops' ? 3 : 1) + (ind === 'admin' ? 2 : ind === 'construction' ? 2 : 0),
-        clientops:     (style === 'client' ? 3 : 1) + (ind === 'growth' ? 1 : ind === 'admin' ? 1 : 0),
       secureops:     'cybersecurity security privacy mfa passkeys phishing bec password manager least privilege gdpr hipaa kenya dpa incident report offboarding',
       dataops:       'data analytics bi power bi sql excel google sheets xlookup pivot query dashboard kpi cleaning reporting',
       projectops:    'project management coordinator wbs raci raid risk gantt schedule asana clickup monday jira smartsheet status rag',
@@ -2130,7 +2126,11 @@
         hr:            (style === 'client' ? 2 : style === 'compliance' ? 2 : 0) + (tech === 'systems' ? 2 : 1) + (ind === 'admin' ? 2 : ind === 'regulated' ? 1 : 0),
         marketing:     (style === 'ops' ? 2 : 1) + (tech === 'auto' ? 2 : tech === 'systems' ? 2 : 0) + (ind === 'growth' ? 3 : 0),
         ai_automation: (style === 'ops' ? 3 : 0) + (tech === 'auto' ? 4 : 0) + (ind === 'admin' ? 1 : ind === 'growth' ? 1 : 0),
-        lead_gen:      (style === 'client' ? 3 : 0) + (tech === 'auto' ? 2 : tech === 'systems' ? 2 : 0) + (ind === 'growth' ? 3 : 0)
+        lead_gen:      (style === 'client' ? 3 : 0) + (tech === 'auto' ? 2 : tech === 'systems' ? 2 : 0) + (ind === 'growth' ? 3 : 0),
+        secureops:     (tech === 'auto' ? 2 : tech === 'systems' ? 2 : 1) + (ind === 'admin' ? 1 : 0) + 1,
+        dataops:       (tech === 'systems' ? 3 : tech === 'auto' ? 2 : 1) + (ind === 'finance' ? 2 : ind === 'admin' ? 1 : 0),
+        projectops:    (style === 'ops' ? 3 : 1) + (ind === 'admin' ? 2 : ind === 'construction' ? 2 : 0),
+        clientops:     (style === 'client' ? 3 : 1) + (ind === 'growth' ? 1 : ind === 'admin' ? 1 : 0)
       };
       const top2 = TRACK_STORAGE_MAP
         .map(t => ({ ...t, score: scores[t.tplId || t.id] || 0 }))
