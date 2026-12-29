@@ -67,7 +67,7 @@
         <span>VA Academies Hub</span>
       </a>
       <nav class="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-semibold text-slate-300">
-        <a href="index.html" class="hover:text-white">All 12 Tracks</a>
+        <a href="index.html" class="hover:text-white">All 16 Tracks</a>
         <a href="verify.html" class="hidden sm:inline hover:text-emerald-300">Verify Cert</a>
         <a href="inbox-drill.html" class="hidden sm:inline hover:text-amber-300">5-Min Drill</a>
         <a href="https://www.linkedin.com/company/va-academies-hub/" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300">LinkedIn</a>
@@ -87,7 +87,7 @@
         Your <span class="bg-gradient-to-r from-emerald-400 via-teal-300 to-indigo-400 bg-clip-text text-transparent">VA Learning Wrapped</span> &amp; Share Studio
       </h1>
       <p class="text-sm sm:text-base text-slate-400 leading-relaxed">
-        See how far you've come across all 12 academies right from this browser. Download a shareable recap card or copy a natural, non-salesy post celebrating your milestone on LinkedIn, Facebook, X, or WhatsApp.
+        See how far you've come across all 16 academies right from this browser. Download a shareable recap card or copy a natural, non-salesy post celebrating your milestone on LinkedIn, Facebook, X, or WhatsApp.
       </p>
     </section>
 
@@ -176,7 +176,7 @@
         <div class="glass rounded-3xl p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-lg sm:text-xl font-extrabold text-white">Your Progress Snapshot</h2>
-            <span id="tracksStartedBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300">0 of 12 tracks started</span>
+            <span id="tracksStartedBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300">0 of 16 tracks started</span>
           </div>
           <div id="trackBarsContainer" class="grid sm:grid-cols-2 gap-3"></div>
         </div>
@@ -244,7 +244,7 @@
 
   <footer class="mt-10 border-t border-slate-800/80 py-6 text-center text-xs text-slate-400 px-4">
     <div class="flex flex-wrap items-center justify-center gap-4 font-semibold mb-2">
-      <a href="index.html" class="hover:text-white">All 12 Tracks</a>
+      <a href="index.html" class="hover:text-white">All 16 Tracks</a>
       <a href="verify.html" class="hover:text-emerald-300">Verify Certificate</a>
       <a href="about.html" class="hover:text-white">About</a>
       <a href="faq.html" class="hover:text-white">FAQ</a>
@@ -414,7 +414,7 @@
         document.getElementById('statBestExam').textContent = currentStats.bestExamScore;
         document.getElementById('cardTopTrack').textContent = currentStats.topTrack ? currentStats.topTrack.name : 'Pick your first track';
         document.getElementById('cardQuizzesBadge').textContent = `${currentStats.totalQuizzes} ${currentStats.totalQuizzes === 1 ? 'quiz' : 'quizzes'} passed`;
-        document.getElementById('tracksStartedBadge').textContent = `${currentStats.tracksStarted} of 12 tracks started`;
+        document.getElementById('tracksStartedBadge').textContent = `${currentStats.tracksStarted} of 16 tracks started`;
 
         const bars = document.getElementById('trackBarsContainer');
         bars.innerHTML = currentStats.perTrack.map(t => {
@@ -583,7 +583,7 @@
         // Top track footer strip
         ctx.fillStyle = '#cbd5e1';
         ctx.font = '600 26px Inter, Arial, sans-serif';
-        ctx.fillText('Top track: ' + (s.topTrack ? s.topTrack.name : '12 Free Tracks'), 108, 912);
+        ctx.fillText('Top track: ' + (s.topTrack ? s.topTrack.name : '16 Free Tracks'), 108, 912);
 
         // Divider + footer
         ctx.strokeStyle = 'rgba(148, 163, 184, 0.22)';
